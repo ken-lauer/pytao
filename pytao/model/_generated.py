@@ -964,7 +964,7 @@ class ElementCylindricalMap(TaoModel):
 
 class ElementElecMultipoles_Data(TaoModel):
     """
-    Structure which corresponds to Tao `pipe ele:elec_multipoles crab_cavity1`, for example.
+    Structure which corresponds to Tao `pipe ele:elec_multipoles quadrupole1`, for example.
 
     Attributes
     ----------
@@ -986,13 +986,13 @@ class ElementElecMultipoles_Data(TaoModel):
 
 class ElementElecMultipoles(TaoModel):
     """
-    Structure which corresponds to Tao `pipe ele:elec_multipoles crab_cavity1`, for example.
+    Structure which corresponds to Tao `pipe ele:elec_multipoles quadrupole1`, for example.
 
     Attributes
     ----------
     data : ElementElecMultipoles_Data
         Structure which corresponds to Tao `pipe ele:elec_multipoles
-    crab_cavity1`, for example.
+    quadrupole1`, for example.
     multipoles_on : bool
         For turning multipoles on/off
     scale_multipoles : bool or None
@@ -1005,8 +1005,8 @@ class ElementElecMultipoles(TaoModel):
     data: Sequence[ElementElecMultipoles_Data] = Field(
         default_factory=list,
         description=(
-            "Structure which corresponds to Tao `pipe ele:elec_multipoles "
-            "crab_cavity1`, for example."
+            "Structure which corresponds to Tao `pipe ele:elec_multipoles quadrupole1`, "
+            "for example."
         ),
     )
     multipoles_on: bool = Field(default=True, description="For turning multipoles on/off")
