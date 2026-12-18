@@ -1334,14 +1334,13 @@ def generate_structures(
         )
 
     with SubprocessTao(
-        lattice_file="$ACC_ROOT_DIR/regression_tests/tracking_method_test/tracking_method_test.bmad",
-        noinit=True,
+        init_file="$ACC_ROOT_DIR/regression_tests/pipe_test/tao.init_taylor",
         noplot=True,
     ) as tao:
-        # crab_cavity1 carries elec multipole data, exercising both the LOGIC
-        # settings and the data table.
+        # quadrupole1 inherits b0_elec/a1_elec from q0, and (unlike crab_cavity1)
+        # reports scale_multipoles, which mark_optional requires in the example.
         res["ElementElecMultipoles"] = PipeOutputStructure.from_cmd(
-            TaoCommandAndResult.from_tao(tao, "ele:elec_multipoles crab_cavity1"),
+            TaoCommandAndResult.from_tao(tao, "ele:elec_multipoles quadrupole1"),
             class_name="ElementElecMultipoles",
             reference_structures=(structs_by_name["ele_struct"],),
             mark_optional=("scale_multipoles",),
